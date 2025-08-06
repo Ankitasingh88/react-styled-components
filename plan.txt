@@ -1,0 +1,23 @@
+App 1: To-Do List (LocalStorage + Styled Components).
+
+I want to work on styled components because for GP3 Project we use SAAS so for this project i want to use styled components.
+
+This project is about to make to-do list for your daily work routine.
+
+Install npm i styled-components
+
+STEP 1 - Making simple Header.
+
+STEP- Main Content ---- In main content , There is box in which add list of work with add button.
+
+Receives a single task and actions for toggling and deleting it.
+
+Renders that task in a styled way.
+
+Uses Styled Components to conditionally change style based on task status.
+
+Follows TypeScript with typed props.
+
+Using App.tsx --- Handles the full list of tasks, Adds new tasks,Toggles task completion, Deletes tasks, Saves and loads data using localStorage, Uses Styled Components for layout
+
+STEP 3 - Make Footer. 
