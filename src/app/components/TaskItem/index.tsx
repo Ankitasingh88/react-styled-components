@@ -5,7 +5,7 @@ const Item = styled.li.withConfig({
   shouldForwardProp: (prop) => prop !== "completed",
 })<{ completed: boolean }>`
   text-decoration: ${(props) => (props.completed ? "line-through" : "none")};
-  color: ${(props) => (props.completed ? "#aaa" : "#000")};
+  color: ${(props) => (props.completed ? "#000" : "#000")};
   padding: 0.5rem;
 `;
 

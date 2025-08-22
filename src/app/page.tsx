@@ -45,18 +45,20 @@ const Wrapper = styled.div`
     }
 
     @media (max-width: 600px) {
-    flex-direction: column;
+      flex-direction: column;
 
-    input, button {
-      width: 100%;
+      input, button {
+        width: 100%;
+      }
     }
-
+  }
 `;
 
-  export default function App() {
+export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [input, setInput] = useState("");
 
+  // Load tasks from localStorage on first render
   useEffect(() => {
     const stored = localStorage.getItem("tasks");
     if (stored) {
@@ -64,6 +66,10 @@ const Wrapper = styled.div`
     }
   }, []);
 
+  // Save tasks to localStorage whenever tasks state changes
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   const addTask = () => {
     if (!input) return;
@@ -75,20 +81,23 @@ const Wrapper = styled.div`
   const toggleComplete = (id: number) =>
     setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
 
-  const deleteTask = (id: number) => setTasks(tasks.filter(t => t.id !== id));
+  const deleteTask = (id: number) => 
+    setTasks(tasks.filter(t => t.id !== id));
 
   return (
     <Wrapper>
-      <h1>📝Start Your Day With Task</h1>
-      <input
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Add task..."
-      />
-      <button onClick={addTask}>Add</button>
+      <h1>📝 Start Your Day With Task</h1>
+      <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Add task..."
+        />
+        <button onClick={addTask}>Add</button>
+      </div>
       <ul>
         {tasks.map(task => (
-        <TaskItem
+          <TaskItem
             key={task.id}
             task={task}
             toggleComplete={toggleComplete}
@@ -99,3 +108,4 @@ const Wrapper = styled.div`
     </Wrapper>
   );
 }
+
